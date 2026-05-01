@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Password Generator</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="page">
+    <h1 class="heading">Password Generator</h1>
+    <p class="subheading">Generate a strong and secure password</p>
+
+    <div class="card">
+
+      <!-- password display -->
+      <div class="password-box">
+        <span class="password-text" id="passwordText">Click Generate!</span>
+        <button class="copy-btn" id="copyBtn" onclick="copyPassword()">Copy</button>
+      </div>
+
+      <!-- strength bar -->
+      <div class="strength-section">
+        <div class="strength-bar">
+          <div class="strength-fill" id="strengthFill"></div>
+        </div>
+        <span class="strength-label" id="strengthLabel">-</span>
+      </div>
+
+      <!-- length slider -->
+      <div class="field">
+        <div class="field-header">
+          <label>Password Length</label>
+          <span class="length-val" id="lengthVal">12</span>
+        </div>
+        <input type="range" id="lengthSlider" min="6" max="32"
+          value="12" oninput="updateLength()" class="slider" />
+      </div>
+
+      <!-- options -->
+      <div class="options">
+        <label class="option">
+          <input type="checkbox" id="uppercase" checked />
+          <span class="checkmark"></span>
+          Uppercase (A-Z)
+        </label>
+        <label class="option">
+          <input type="checkbox" id="lowercase" checked />
+          <span class="checkmark"></span>
+          Lowercase (a-z)
+        </label>
+        <label class="option">
+          <input type="checkbox" id="numbers" checked />
+          <span class="checkmark"></span>
+          Numbers (0-9)
+        </label>
+        <label class="option">
+          <input type="checkbox" id="symbols" />
+          <span class="checkmark"></span>
+          Symbols (!@#$%)
+        </label>
+      </div>
+
+      <!-- generate button -->
+      <button class="generate-btn" onclick="generatePassword()">
+        Generate Password
+      </button>
+
+      <!-- toast -->
+      <p class="toast" id="toast"></p>
+
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
